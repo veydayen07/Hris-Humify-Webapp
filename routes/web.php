@@ -19,9 +19,6 @@ Route::middleware('guest')->group(function () {
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Quick user switcher for demo / local testing
-Route::get('/dev/switch/{username}', [AuthController::class, 'switchUser'])->name('dev.switch');
-
 // Authenticated shared routes
 Route::middleware('auth')->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'));

@@ -57,7 +57,7 @@
     <div class="flex flex-col">
         {{-- Logo & Brand --}}
         <div class="px-5 mb-5 flex items-center gap-2.5">
-            <img src="img/logo.png" alt="" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-base shadow-xs">
+            <img src="{{ asset('img/logo.png') }}" alt="Humify Logo" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-base shadow-xs">
             <div class="flex flex-col">
                 <span class="text-base font-bold text-slate-900 tracking-tight leading-none">Humify</span>
                 <span class="text-[10px] text-teal-700 font-semibold tracking-wide uppercase mt-0.5">HRIS Portal</span>

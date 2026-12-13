@@ -26,9 +26,7 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $remember = $request->boolean('remember');
-
-        if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']], $remember)) {
+        if (Auth::attempt(['username' => $credentials['username'], 'password' => $credentials['password']])) {
             $request->session()->regenerate();
 
             /** @var User $user */
@@ -59,21 +57,5 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')->with('success', 'You have successfully signed out.');
-    }
-
-    /**
-     * Helper quick switch for demo/local testing.
-     */
-    public function switchUser(string $username): RedirectResponse
-    {
-        if (! app()->environment(['local', 'testing'])) {
-            abort(403);
-        }
-
-        $user = User::where('username', $username)->firstOrFail();
-        Auth::login($user);
-        request()->session()->regenerate();
-
-        return redirect()->route('dashboard')->with('success', "Switched role to: {$user->getRoleLabelAttribute()} ({$user->username})");
     }
 }

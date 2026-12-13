@@ -12,9 +12,7 @@
         <section class="lg:w-5/12 bg-[#0F766E] text-white p-8 lg:p-14 flex flex-col justify-between">
             <div>
                 <div class="flex items-center gap-3 mb-12">
-                    <div class="w-9 h-9 rounded-lg bg-teal-800/60 border border-teal-500/30 flex items-center justify-center font-bold text-lg text-teal-100">
-                        H
-                    </div>
+                    <img src="{{ asset('img/logo.png') }}" alt="Humify Logo" class="w-9 h-9 rounded-lg shadow-xs">
                     <span class="text-2xl font-bold tracking-tight">Humify</span>
                 </div>
 
@@ -126,13 +124,6 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between">
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" name="remember" class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500">
-                            <span class="text-xs text-slate-600">Remember this device</span>
-                        </label>
-                    </div>
-
                     <button
                         type="submit"
                         class="w-full py-2.5 px-4 bg-[#0F766E] hover:bg-teal-800 text-white font-medium text-sm rounded-lg shadow-xs transition duration-150 flex items-center justify-center gap-2 cursor-pointer"
@@ -145,29 +136,9 @@
                 </form>
 
                 <div class="mt-8 pt-6 border-t border-slate-200">
-                    <p class="text-xs text-slate-500 text-center mb-3">
+                    <p class="text-xs text-slate-500 text-center">
                         Need access or help signing in? Contact your corporate HR administrator.
                     </p>
-
-                    <!-- Quick Demo Credentials helper (Loaded dynamically from database) -->
-                    @php
-                        $demoAccounts = \App\Models\User::with('employee')->where('is_active', true)->orderBy('username')->get();
-                    @endphp
-                    @if ($demoAccounts->isNotEmpty())
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
-                            <p class="font-semibold text-slate-800 mb-1.5 flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-teal-500 inline-block"></span>
-                                Demo Accounts (Password: <code class="text-teal-700 bg-white px-1 py-0.5 rounded border border-slate-200">password123</code>):
-                            </p>
-                            <div class="grid grid-cols-2 gap-1.5 text-[11px] mt-2 max-h-40 overflow-y-auto">
-                                @foreach ($demoAccounts as $account)
-                                    <a href="{{ route('dev.switch', $account->username) }}" class="p-1.5 bg-white border border-slate-200 rounded hover:border-teal-500 hover:text-teal-700 block truncate" title="{{ $account->employee?->full_name }}">
-                                        <strong>{{ $account->username }}</strong> ({{ $account->role_label }})
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
                 </div>
             </div>
         </section>
